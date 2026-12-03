@@ -1,0 +1,87 @@
+.form-wrapper {
+  background-color: #fff;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  max-width: 440px;
+  padding: 24px;
+  margin: auto;
+}
+
+.form-header {
+  font-family: "Newsreader", serif;
+  text-align: center;
+  padding: 14px 0;
+}
+
+.form-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-block-check {
+  display: flex;
+  justify-content: start;
+  gap: 5px;
+  padding: 10px 0;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.input-field {
+  border: 1px solid #8c857a;
+  border-radius: 8px;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 14px;
+  transition: 0.3s ease-in-out all;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.btn-submit {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  background-color: #fff;
+  transition: 0.3s ease-in-out all;
+}
+
+.btn-submit:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+.extra {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.extra a {
+  color: #000;
+}
+
+.error {
+  padding-bottom: 20px;
+}

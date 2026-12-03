@@ -8,7 +8,6 @@ const getPosts = async (req, res) => {
       },
       include: {
         categories: true,
-        comments: true,
       },
     });
 

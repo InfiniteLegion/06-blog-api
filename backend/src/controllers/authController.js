@@ -68,7 +68,7 @@ const login = async (req, res) => {
       !password.trim()
     ) {
       return res.status(400).json({
-        message: "Login and password are required",
+        message: "SignIn and password are required",
       });
     }
 
@@ -104,7 +104,8 @@ const login = async (req, res) => {
     );
 
     return res.status(200).json({
-      message: "Login successful",
+      message: "SignIn successful",
+      username: user.username,
       token,
     });
   } catch (error) {

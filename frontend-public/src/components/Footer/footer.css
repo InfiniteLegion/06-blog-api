@@ -1,0 +1,12 @@
+footer {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  background-color: var(--main-bgc);
+  color: var(--text-main);
+  border-top: 1px solid var(--text-secondary);
+}
+
+p {
+  padding: 10px;
+}
