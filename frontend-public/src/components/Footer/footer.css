@@ -10,3 +10,7 @@ footer {
 p {
   padding: 10px;
 }
+
+.error {
+  padding: 0;
+}

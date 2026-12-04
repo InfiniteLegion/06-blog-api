@@ -1,20 +1,57 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import "./auth.css";
 
+const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[@_-])[A-Za-z0-9@_-]{8,20}$/;
+
+const validateForm = (values) => {
+  const errors = {};
+
+  if (!values.username.trim()) {
+    errors.username = "Enter username";
+  } else if (values.username.trim().length < 2) {
+    errors.username = "Minimum 2 characters";
+  }
+
+  if (!values.email.trim()) {
+    errors.email = "Enter email";
+  } else if (
+    !/^[A-za-z0-9._-]+@[A-Za-z]+\.[a-z]{2,3}$/.test(values.email.trim())
+  ) {
+    errors.email = "Invalid email";
+  }
+
+  if (!values.password.trim()) {
+    errors.password = "Enter password";
+  } else if (!passwordRegex.test(values.password.trim())) {
+    errors.password =
+      "Length 8-20 characters. Must contain at least 1 lower case, 1 upper case and 1 special symbol (@-_)";
+  }
+
+  return errors;
+};
+
 const SignUp = () => {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     username: "",
     email: "",
     password: "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
-  const [showError, setShowError] = useState(false);
+  const [errors, setErrors] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
 
   const handleChangeForm = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   };
 
   const handleShowPassword = () => {
@@ -23,6 +60,20 @@ const SignUp = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const validationErrors = validateForm(form);
+    setErrors({
+      username: "",
+      email: "",
+      password: "",
+      ...validationErrors,
+    });
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    navigate("/auth/sign-in");
   };
 
   return (
@@ -47,6 +98,10 @@ const SignUp = () => {
                 onChange={handleChangeForm}
                 required
               />
+
+              <p className={errors.username !== "" ? "error" : "hidden error"}>
+                {errors.username}
+              </p>
             </div>
 
             <div className="input-block">
@@ -55,7 +110,7 @@ const SignUp = () => {
               </label>
 
               <input
-                type="text"
+                type="email"
                 className="input-field"
                 name="email"
                 id="email"
@@ -64,6 +119,10 @@ const SignUp = () => {
                 onChange={handleChangeForm}
                 required
               />
+
+              <p className={errors.email !== "" ? "error" : "hidden error"}>
+                {errors.email}
+              </p>
             </div>
 
             <div className="input-block">
@@ -81,6 +140,10 @@ const SignUp = () => {
                 onChange={handleChangeForm}
                 required
               />
+
+              <p className={errors.password !== "" ? "error" : "hidden error"}>
+                {errors.password}
+              </p>
             </div>
           </div>
 
@@ -95,8 +158,6 @@ const SignUp = () => {
               Show password
             </label>
           </div>
-
-          <p className={showError ? "error" : "hidden error"}>{error}</p>
 
           <button className="btn-submit" type="submit">
             Sign up

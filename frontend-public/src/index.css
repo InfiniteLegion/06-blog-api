@@ -43,10 +43,14 @@ main {
   font-family: "Inter", serif;
 }
 
-.hidden {
-  display: none;
+.error {
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-.error {
-  color: var(--accent);
+.error.hidden {
+  display: none;
 }
