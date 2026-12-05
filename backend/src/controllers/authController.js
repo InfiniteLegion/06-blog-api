@@ -35,7 +35,7 @@ const register = async (req, res) => {
     const user = await prisma.user.create({
       data: {
         username: username.trim(),
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         password: hashedPassword,
       },
       select: {

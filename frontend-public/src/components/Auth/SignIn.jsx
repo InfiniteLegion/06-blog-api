@@ -1,14 +1,24 @@
 import "./auth.css";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import {
+  login,
+  selectAuthError,
+  selectAuthStatus,
+} from "../../redux/authSlice.js";
+import { useDispatch, useSelector } from "react-redux";
 
 const SignIn = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     login: "",
     password: "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const status = useSelector(selectAuthStatus);
+  const error = useSelector(selectAuthError);
+  const isLoading = status === "loading";
 
   const handleChangeForm = (e) => {
     const { name, value } = e.target;
@@ -19,12 +29,21 @@ const SignIn = () => {
     setShowPassword(!showPassword);
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await dispatch(login(form)).unwrap();
+      navigate("/");
+    } catch {}
+  };
+
   return (
     <main>
       <div className="form-wrapper">
         <h1 className="form-header">Sign in</h1>
 
-        <form action="">
+        <form onSubmit={handleSubmit}>
           <div className="form-inputs">
             <div className="input-block">
               <label className="form-label" htmlFor="login">
@@ -73,10 +92,10 @@ const SignIn = () => {
             </label>
           </div>
 
-          <p className="hidden error">{error}</p>
+          <p className={error ? "error" : "hidden error"}>{error}</p>
 
-          <button className="btn-submit" type="submit">
-            Sign in
+          <button className="btn-submit" type="submit" disabled={isLoading}>
+            {isLoading ? "Signing in..." : "Sign in"}
           </button>
         </form>
 

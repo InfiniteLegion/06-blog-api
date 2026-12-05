@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import "./auth.css";
+import { registerUser } from "../../api/authAPI.js";
 
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[@_-])[A-Za-z0-9@_-]{8,20}$/;
 
@@ -39,7 +40,8 @@ const SignUp = () => {
     password: "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState({
+  const [requestError, setRequestError] = useState("");
+  const [formErrors, setErrors] = useState({
     username: "",
     email: "",
     password: "",
@@ -49,7 +51,7 @@ const SignUp = () => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
 
-    if (errors[name]) {
+    if (formErrors[name]) {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
@@ -58,7 +60,7 @@ const SignUp = () => {
     setShowPassword(!showPassword);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const validationErrors = validateForm(form);
@@ -73,7 +75,14 @@ const SignUp = () => {
       return;
     }
 
-    navigate("/auth/sign-in");
+    try {
+      await registerUser(form);
+      navigate("/auth/sign-in");
+    } catch (error) {
+      setRequestError(
+        error.response?.data?.message || "Network error. Try again later",
+      );
+    }
   };
 
   return (
@@ -81,7 +90,7 @@ const SignUp = () => {
       <div className="form-wrapper">
         <h1 className="form-header">Sign up</h1>
 
-        <form action="" method="post" onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
           <div className="form-inputs">
             <div className="input-block">
               <label htmlFor="username" className="form-label">
@@ -99,8 +108,12 @@ const SignUp = () => {
                 required
               />
 
-              <p className={errors.username !== "" ? "error" : "hidden error"}>
-                {errors.username}
+              <p
+                className={
+                  formErrors.username !== "" ? "error" : "hidden error"
+                }
+              >
+                {formErrors.username}
               </p>
             </div>
 
@@ -120,8 +133,8 @@ const SignUp = () => {
                 required
               />
 
-              <p className={errors.email !== "" ? "error" : "hidden error"}>
-                {errors.email}
+              <p className={formErrors.email !== "" ? "error" : "hidden error"}>
+                {formErrors.email}
               </p>
             </div>
 
@@ -141,8 +154,12 @@ const SignUp = () => {
                 required
               />
 
-              <p className={errors.password !== "" ? "error" : "hidden error"}>
-                {errors.password}
+              <p
+                className={
+                  formErrors.password !== "" ? "error" : "hidden error"
+                }
+              >
+                {formErrors.password}
               </p>
             </div>
           </div>
@@ -158,6 +175,10 @@ const SignUp = () => {
               Show password
             </label>
           </div>
+
+          <p className={requestError !== "" ? "error" : "hidden error"}>
+            {requestError}
+          </p>
 
           <button className="btn-submit" type="submit">
             Sign up
