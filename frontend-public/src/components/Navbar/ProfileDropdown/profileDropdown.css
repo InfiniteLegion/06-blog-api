@@ -1,0 +1,42 @@
+.nav-span {
+  cursor: pointer;
+}
+
+.has-dropdown {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 100px;
+  list-style: none;
+  background-color: #333;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.2s;
+}
+
+.dropdown li {
+  padding: 3px 7px;
+}
+
+.dropdown li * {
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.25em;
+}
+
+.dropdown li:not(:last-child) {
+  border-bottom: 1px solid #fff;
+}
+
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}

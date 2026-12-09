@@ -1,5 +1,6 @@
 import "./navbar.css";
 import { Link, NavLink } from "react-router";
+import ProfileDropdown from "./ProfileDropdown/ProfileDropdown.jsx";
 
 const Navbar = () => {
   return (
@@ -23,12 +24,7 @@ const Navbar = () => {
         </li>
       </ul>
 
-      <NavLink
-        to="/auth/sign-in"
-        className={({ isActive }) => (isActive ? "navlink active" : "navlink")}
-      >
-        Sign in
-      </NavLink>
+      <ProfileDropdown />
     </nav>
   );
 };

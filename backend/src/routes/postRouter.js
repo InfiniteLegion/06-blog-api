@@ -5,8 +5,9 @@ const { authenticateToken } = require("../middleware/authMiddleware.js");
 
 const postRouter = Router();
 
-postRouter.get("/", postController.getPosts);
+postRouter.get("/all", postController.getAllPosts);
 postRouter.get("/:id", postController.getById);
+postRouter.get("/", postController.getPostsPage);
 
 postRouter.use("/:postId/comments", commentRouter);
 

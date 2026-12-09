@@ -1,6 +1,6 @@
 const prisma = require("../config/prisma.js");
 
-const getPosts = async (req, res) => {
+const getAllPosts = async (req, res) => {
   try {
     const posts = await prisma.post.findMany({
       orderBy: {
@@ -51,6 +51,44 @@ const getById = async (req, res) => {
     }
 
     return res.status(200).json(post);
+  } catch (error) {
+    return res.status(500).json({
+      message: `Internal server error. ${error.message}`,
+    });
+  }
+};
+
+const getPostsPage = async (req, res) => {
+  try {
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(parseInt(req.query.limit) || 10, 100); // обмежуємо зверху
+    const skip = (page - 1) * limit;
+
+    const where = {
+      status: "PUBLISHED",
+    };
+
+    const [items, total] = await prisma.$transaction([
+      prisma.post.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { publishedAt: "desc" },
+        include: {
+          user: {
+            select: {
+              username: true,
+            },
+          },
+        },
+      }),
+      prisma.post.count({ where }),
+    ]);
+
+    return res.status(200).json({
+      posts: items,
+      pagesTotal: Math.max(Math.ceil(total / limit), 1),
+    });
   } catch (error) {
     return res.status(500).json({
       message: `Internal server error. ${error.message}`,
@@ -303,4 +341,12 @@ const publishPost = async (req, res) => {
   }
 };
 
-module.exports = { getPosts, getById, create, update, deletePost, publishPost };
+module.exports = {
+  getAllPosts,
+  getById,
+  getPostsPage,
+  create,
+  update,
+  deletePost,
+  publishPost,
+};
