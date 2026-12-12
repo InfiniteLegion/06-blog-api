@@ -99,7 +99,7 @@ const SignIn = () => {
           </button>
         </form>
 
-        <p className="extra">
+        <p className="auth-extra">
           Don't have account?
           <Link to="/auth/sign-up">Create</Link>
         </p>

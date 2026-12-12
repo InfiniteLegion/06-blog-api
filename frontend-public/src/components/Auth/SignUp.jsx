@@ -185,7 +185,7 @@ const SignUp = () => {
           </button>
         </form>
 
-        <p className="extra">
+        <p className="auth-extra">
           Already have account?
           <Link to="/auth/sign-in">Sign in</Link>
         </p>

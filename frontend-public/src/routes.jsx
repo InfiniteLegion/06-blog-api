@@ -3,6 +3,7 @@ import Home from "./components/Home/Home.jsx";
 import Posts from "./components/Posts/Posts.jsx";
 import SignIn from "./components/Auth/SignIn.jsx";
 import SignUp from "./components/Auth/SignUp.jsx";
+import Post from "./components/Posts/Post/Post.jsx";
 
 const routes = [
   {
@@ -12,6 +13,7 @@ const routes = [
     children: [
       { index: true, element: <Home /> },
       { path: "posts", element: <Posts /> },
+      { path: "posts/:id", element: <Post /> },
       { path: "auth/sign-in", element: <SignIn /> },
       { path: "auth/sign-up", element: <SignUp /> },
     ],

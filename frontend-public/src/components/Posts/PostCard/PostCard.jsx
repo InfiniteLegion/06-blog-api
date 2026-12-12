@@ -1,9 +1,16 @@
 import "./postCard.css";
 import placeholder from "../../../assets/placehoder.png";
+import { useNavigate } from "react-router";
 
-const PostCard = ({ title, author, date }) => {
+const PostCard = ({ id, title, author, date }) => {
+  const navigate = useNavigate();
+
+  const handleOpenPost = () => {
+    navigate(`/posts/${id}`);
+  };
+
   return (
-    <div className="card">
+    <div className="card" onClick={handleOpenPost}>
       <div className="card-img">
         <img src={placeholder} alt="post image" />
       </div>

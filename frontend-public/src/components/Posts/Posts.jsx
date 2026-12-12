@@ -33,7 +33,7 @@ const Posts = () => {
         if (axios.isCancel(error)) return;
 
         setErrors(error.response?.data?.message || error.message);
-        console.error(error.message);
+        console.error(error.response?.data?.message || error.message);
       } finally {
         if (!controller.signal.aborted) {
           setIsLoading(false);
@@ -46,8 +46,18 @@ const Posts = () => {
     return () => controller.abort();
   }, [currentPage]);
 
-  if (isLoading) return <p>Loading...</p>;
-  if (errors) return <p>Error: {errors}</p>;
+  if (isLoading)
+    return (
+      <main>
+        <p>Loading...</p>
+      </main>
+    );
+  if (errors)
+    return (
+      <main>
+        <p>Error: {errors}</p>
+      </main>
+    );
 
   return (
     <main>
@@ -55,6 +65,7 @@ const Posts = () => {
         {posts &&
           posts.map((post) => (
             <PostCard
+              id={post.id}
               title={post.title}
               author={post.user.username}
               date={post.publishedAt}

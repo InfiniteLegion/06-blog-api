@@ -1,0 +1,38 @@
+.post-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 50px;
+}
+
+.post-title {
+  text-align: center;
+  font-size: 4em;
+}
+
+.post-image {
+  aspect-ratio: 16 / 9;
+  max-width: 25%;
+  margin: 20px auto;
+}
+
+.post-extra {
+  font-size: 0.9em;
+  color: var(--secondary);
+  text-align: center;
+}
+
+.post-categories {
+  margin: auto;
+  display: flex;
+  gap: 5px;
+}
+
+.post-category {
+  color: var(--primary);
+  font-size: 0.95em;
+}
+
+.post-text {
+  padding: 20px 50px;
+}

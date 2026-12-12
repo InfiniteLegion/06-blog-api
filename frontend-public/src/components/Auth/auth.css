@@ -73,7 +73,7 @@
   color: #fff;
 }
 
-.extra {
+.auth-extra {
   display: flex;
   justify-content: center;
   gap: 5px;
@@ -81,7 +81,7 @@
   color: var(--secondary);
 }
 
-.extra a {
+.auth-extra a {
   color: #000;
 }
 
