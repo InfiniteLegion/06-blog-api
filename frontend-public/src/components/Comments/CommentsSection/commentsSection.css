@@ -1,0 +1,19 @@
+.comment-section {
+  width: 50%;
+  margin: auto;
+  padding: 10px 50px;
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-section h1 {
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.comments-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+}

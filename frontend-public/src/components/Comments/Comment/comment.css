@@ -1,0 +1,22 @@
+.comment {
+  border: 1px solid #000;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #fff;
+}
+
+.comment-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.comment-author {
+  font-weight: 600;
+}
+
+.comment-date {
+  color: var(--secondary);
+}
+
+.comment-text {
+}

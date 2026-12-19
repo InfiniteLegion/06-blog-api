@@ -40,7 +40,6 @@ const getById = async (req, res) => {
             username: true,
           },
         },
-        comments: true,
       },
     });
 

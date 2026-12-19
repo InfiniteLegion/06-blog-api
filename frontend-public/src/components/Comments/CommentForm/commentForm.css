@@ -1,0 +1,74 @@
+.comments-form,
+.comments-not-logged-in {
+  background-color: #fff;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.comments-not-logged-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comments-not-logged-in h1 {
+  font-weight: 400;
+}
+
+.comments-not-logged-in button {
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 10px;
+  background-color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+.comments-not-logged-in button:hover {
+  background-color: #000;
+}
+
+.comments-not-logged-in a {
+  text-decoration: none;
+  color: #000;
+  font-size: 1.2em;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+}
+
+.comments-not-logged-in button:hover a {
+  color: #fff;
+}
+
+label {
+  font-weight: 600;
+}
+
+textarea {
+  resize: none;
+  font-size: 16px;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+.comment-submit {
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 10px;
+  margin-top: 10px;
+  float: right;
+  transition: all 0.3s ease-in-out;
+}
+
+.comment-submit:hover {
+  background-color: #000;
+  color: #fff;
+}

@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { getPostById } from "../../../api/postsAPI.js";
+import CommentsSection from "../../Comments/CommentsSection/CommentsSection.jsx";
 
 const Post = () => {
   const { id } = useParams();
@@ -76,6 +77,10 @@ const Post = () => {
         </div>
 
         <p className="post-text">{post.text}</p>
+
+        <hr />
+
+        <CommentsSection postId={post.id} />
       </div>
     </main>
   );
