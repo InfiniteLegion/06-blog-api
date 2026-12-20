@@ -1,4 +1,5 @@
 const prisma = require("../config/prisma.js");
+const { toPlainText, cleanHtml } = require("../utils/sanitize.js");
 
 const getAllPosts = async (req, res) => {
   try {
@@ -104,7 +105,8 @@ const create = async (req, res) => {
       typeof text !== "string" ||
       typeof status !== "string" ||
       !title.trim() ||
-      !text.trim()
+      !text.trim() ||
+      !toPlainText(text)
     ) {
       return res.status(400).json({
         message: "Title and text are required",
@@ -120,7 +122,7 @@ const create = async (req, res) => {
     const post = await prisma.post.create({
       data: {
         title: title.trim(),
-        text: text.trim(),
+        text: cleanHtml(text),
         status,
         categories: {
           connect: categories.map((id) => ({ id })),

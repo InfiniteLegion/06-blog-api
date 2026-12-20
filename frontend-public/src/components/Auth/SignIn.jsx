@@ -1,10 +1,11 @@
 import "./auth.css";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import {
   login,
   selectAuthError,
   selectAuthStatus,
+  selectIsAuth,
 } from "../../redux/authSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -19,6 +20,11 @@ const SignIn = () => {
   const status = useSelector(selectAuthStatus);
   const error = useSelector(selectAuthError);
   const isLoading = status === "loading";
+  const isAuth = useSelector(selectIsAuth);
+  const location = useLocation();
+  const from = location.state?.from?.pathname || "/posts";
+
+  if (isAuth) return <Navigate to={from} replace />;
 
   const handleChangeForm = (e) => {
     const { name, value } = e.target;
@@ -34,7 +40,7 @@ const SignIn = () => {
 
     try {
       await dispatch(login(form)).unwrap();
-      navigate("/");
+      navigate(from, { replace: true });
     } catch {}
   };
 

@@ -13,7 +13,7 @@ postRouter.use("/:postId/comments", commentRouter);
 
 postRouter.use(authenticateToken);
 
-postRouter.post("/create", postController.create);
+postRouter.post("/", postController.create);
 postRouter.patch("/:id", postController.update);
 postRouter.delete("/:id", postController.deletePost);
 postRouter.patch("/:id/publish", postController.publishPost);

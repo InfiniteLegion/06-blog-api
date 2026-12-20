@@ -4,6 +4,7 @@ import axios from "axios";
 import "./posts.css";
 import PaginationPanel from "../PaginationPanel/PaginationPanel.jsx";
 import PostCard from "./PostCard/PostCard.jsx";
+import PostsPanel from "./PostsPanel/PostsPanel.jsx";
 
 const Posts = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -61,6 +62,8 @@ const Posts = () => {
 
   return (
     <main>
+      <PostsPanel />
+
       <div className="posts-wrapper">
         {posts &&
           posts.map((post) => (

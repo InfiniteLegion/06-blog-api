@@ -14,3 +14,8 @@ export const getPostById = async (id, signal) => {
   const { data } = await api.get(`/posts/${id}`, { signal });
   return data;
 };
+
+export const createPost = async (form, signal) => {
+  const { data } = await api.post("/posts", form, { signal });
+  return data;
+};

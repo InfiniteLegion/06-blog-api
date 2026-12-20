@@ -76,7 +76,12 @@ const Post = () => {
           ))}
         </div>
 
-        <p className="post-text">{post.text}</p>
+        {/*<p className="post-text">{post.text}</p>*/}
+
+        <div
+          className="post-content post-text"
+          dangerouslySetInnerHTML={{ __html: post.text }}
+        />
 
         <hr />
 
