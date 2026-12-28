@@ -106,6 +106,7 @@ const login = async (req, res) => {
     return res.status(200).json({
       message: "SignIn successful",
       username: user.username,
+      role: user.role,
       token,
     });
   } catch (error) {

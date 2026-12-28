@@ -1,0 +1,32 @@
+nav {
+  display: flex;
+  flex-direction: column;
+  font-family: "Newsreader", serif;
+  padding: 50px 10px;
+  background-color: var(--sidebar);
+  justify-content: space-between;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.navlink {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.25em;
+  padding: 10px;
+}
+
+.active {
+  background-color: var(--accent);
+  border-radius: 5px;
+}
+
+p.navlink {
+  cursor: pointer;
+}
