@@ -14,12 +14,31 @@ ul {
   gap: 30px;
 }
 
+li {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 0;
+}
+
 .navlink {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  width: fit-content;
+  gap: 3px;
+  margin: 0;
   color: #fff;
   text-decoration: none;
   font-weight: 600;
   font-size: 1.25em;
-  padding: 10px;
+  padding: 3px;
+}
+
+.nav-text {
+  line-height: 1;
+  position: relative;
+  top: 2px;
 }
 
 .active {
@@ -28,5 +47,10 @@ ul {
 }
 
 p.navlink {
+  cursor: pointer;
+}
+
+.nav-icon {
+  color: #fff;
   cursor: pointer;
 }

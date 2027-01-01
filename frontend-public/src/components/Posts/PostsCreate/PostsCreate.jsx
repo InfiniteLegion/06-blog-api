@@ -1,10 +1,10 @@
 import "./postsCreate.css";
-import { Editor } from "@tinymce/tinymce-react";
 import { useEffect, useState } from "react";
 import { getAllCategories } from "../../../api/categoriesAPI.js";
 import axios from "axios";
 import { useNavigate } from "react-router";
 import { createPost } from "../../../api/postsAPI.js";
+import RichEditor from "../../RichEditor/RichEditor.jsx";
 
 const PostsCreate = () => {
   const [errors, setErrors] = useState(null);
@@ -125,6 +125,7 @@ const PostsCreate = () => {
             {categories.map((category) => (
               <div className="input-block-check" key={category.id}>
                 <input
+                  key={category.id}
                   type="checkbox"
                   name="categories"
                   value={category.id}
@@ -142,25 +143,9 @@ const PostsCreate = () => {
         </div>
 
         <div className="input-block">
-          <label htmlFor="text" className="form-label">
-            Text
-          </label>
+          <label className="form-label">Text</label>
 
-          <Editor
-            apiKey={import.meta.env.VITE_TINY_CLOUD_API_KEY}
-            value={form.text}
-            onEditorChange={handleTextChange}
-            init={{
-              height: 420,
-              resize: false,
-              menubar: false,
-              plugins: "lists link code",
-              toolbar:
-                "undo redo | blocks | bold italic underline | bullist numlist | blockquote link code | removeformat",
-              block_formats: "Paragraph=p; Header 2=h2; Header 3=h3",
-              paste_data_images: false,
-            }}
-          />
+          <RichEditor value={form.text} onChange={handleTextChange} />
         </div>
 
         <div className="input-block">

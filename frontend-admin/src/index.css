@@ -54,33 +54,3 @@ main {
 .error.hidden {
   display: none;
 }
-
-.post-content {
-  font:
-    20px/1.75 Newsreader,
-    Georgia,
-    serif;
-}
-.post-content p {
-  margin: 0 0 1em;
-}
-.post-content h2 {
-  font-size: 30px;
-  margin: 32px 0 12px;
-}
-.post-content ul,
-.post-content ol {
-  padding-left: 1.4em;
-}
-.post-content blockquote {
-  border-left: 3px solid #b4411f;
-  margin: 1em 0;
-  padding-left: 1em;
-}
-.post-content pre {
-  background: #1d1b18;
-  color: #f3eee4;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-}

@@ -83,3 +83,89 @@ main {
   border-radius: 8px;
   overflow-x: auto;
 }
+
+.post-content,
+.jodit-wysiwyg {
+  font:
+    20px/1.75 Newsreader,
+    Georgia,
+    serif;
+}
+
+.jodit-wysiwyg {
+  padding: 12px 16px;
+}
+
+.post-content p {
+  margin: 0 0 1em;
+}
+
+.post-content h2,
+.jodit-wysiwyg h2 {
+  font-size: 30px;
+  /*margin: 32px 0 12px;*/
+}
+
+.post-content h3,
+.jodit-wysiwyg h3 {
+  font-size: 24px;
+  /*margin: 24px 0 10px;*/
+}
+
+/* списки */
+.post-content ul,
+.post-content ol,
+.jodit-wysiwyg ul,
+.jodit-wysiwyg ol {
+  display: block;
+  padding-left: 1.6em;
+  /*margin: 0 0 1em;*/
+}
+
+.post-content ul,
+.jodit-wysiwyg ul {
+  list-style: disc;
+}
+
+.post-content ol,
+.jodit-wysiwyg ol {
+  list-style: decimal;
+}
+
+.post-content li,
+.jodit-wysiwyg li {
+  display: list-item;
+  /*margin: 0.25em 0;*/
+}
+
+.post-content blockquote,
+.jodit-wysiwyg blockquote {
+  border-left: 3px solid #b4411f;
+  margin: 1em 0;
+  padding-left: 1em;
+}
+
+.post-content pre,
+.jodit-wysiwyg pre {
+  background: #1d1b18;
+  color: #f3eee4;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.post-content a,
+.jodit-wysiwyg a {
+  color: #b4411f;
+}
+
+.jodit-wysiwyg ul,
+.jodit-wysiwyg ol {
+  display: block !important;
+}
+
+.jodit-wysiwyg li {
+  display: list-item !important;
+  float: none !important;
+  width: auto !important;
+}
